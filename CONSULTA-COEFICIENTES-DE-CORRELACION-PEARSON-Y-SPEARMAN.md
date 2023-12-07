@@ -92,7 +92,7 @@ def person(listx: List[Double], listy: List[Double]): Double = {
     val mediaY: Double = listy.sum
 ```
 
-3:Multiplicamos cada elemento de la lista X con la lista Y para poder sumar todos los resultados de cada multiplicacion para ello en scala nos ayudamos de una funcion llamada zip que combina ambas listas (X,Y) para poder obtener una tupla y poder mapear esa lista ,como map solo recibe un solo Argumento se utiliza el Case para trabajar con la lista que tiene X,Y y multiplicar ambas listas y al final con el sum sumamos los resultados obtenidos =>
+3:Multiplicamos cada elemento de la lista X con la lista Y para poder sumar todos los resultados de cada multiplicacion para ello en scala nos ayudamos de una funcion llamada zip que combina ambas listas (X,Y) en pares y poder mapear esa lista ,como map solo recibe un solo Argumento se utiliza el Case para desestructurar y trabajar con la lista que tiene X,Y y multiplicar ambas listas y al final con el sum sumamos los resultados obtenidos =>
 
 ```scala
     val aMultiplicacion: Double = listx.zip(listy).map { case (mul_X, mult_Y) => mul_X * mult_Y }.sum
@@ -111,7 +111,7 @@ def person(listx: List[Double], listy: List[Double]): Double = {
      val formulaSustitucion_N:Double=(longitud_X*aMultiplicacion)-(mediaX*mediaY)
 ```
 
-6:En el ultimo Paso trabajamos en el denominador que es la multiplicacion de la longitud de x otra vez por el cuadrado de que era (elevar la lista al cuadrado y sumar todos los resultados) y menos y menos la media de X elevado al cuadrado y de igual forma con Y todo el proceso realizado por X y despues sacamos la Raiz cuadrado de la multiplicacion del Proceso de x y del proceso de Y=>
+6:En el ultimo Paso trabajamos en el denominador que es la multiplicación de la longitud de x otra vez por el cuadrado de que era (elevar la lista al cuadrado y sumar todos los resultados)y menos la media de X elevado al cuadrado y de igual forma con Y todo el proceso realizado por X y después sacamos la Raíz cuadrado de la multiplicación del Proceso de x y del proceso de Y=>
 
 ```scala
     val formulaSustitucion_D_I:Double=(longitud_X*cuadradoX)-(Math.pow(mediaX,2))
