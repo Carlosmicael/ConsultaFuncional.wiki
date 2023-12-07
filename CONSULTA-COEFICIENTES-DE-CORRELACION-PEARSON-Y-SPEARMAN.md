@@ -1,92 +1,231 @@
 # Programación Funcional y Reactiva 
-## Trabajo de consulta
-## METODO SIMPSON 1/3
-El método de Simpson 1/3 es una técnica numérica para aproximar la integral definida de una función. La idea básica es dividir el área bajo la curva en segmentos (normalmente utilizando polinomios de segundo grado) y luego sumar estas áreas para obtener una aproximación de la integral. Aquí hay un resumen del método de integración de Simpson 1/3
+## PEARSON Y SPEARMAN
+## ¿QUE SON LOS COEFICIENTES DE RELACION?
+Los coeficientes de correlación son estadísticas que cuantifican la relación entre dos variables. En otras palabras, miden la fuerza y la dirección de la asociación entre dos conjuntos de datos.
 
-![](https://slideplayer.es/5466975/17/images/slide_1.jpg)
+![](https://datatab.es/assets/tutorial/spearman/Coeficiente_de_correlaci%C3%B3n_de_rango.png)
 
-Crear una función con nombre (integracion) que use el método de Simpson para calcular el valor aproximado de cualquier función . Se recomienda analizar lo siguiente:
 
-## 1. El tipo de dato que devolverá la función integracion 
-es un Tipo de dato Double
-## 2. ¿Cuáles son los parámetros que recibe la función? 
-mi Funcion recibe 3 parametros el primer parametro es una funcion que recibe un Double y devuelve un Double,y los dos parámetros son de tipo Double
-## EXPLICACION DE LA FUNCION GENERAL:
+## COEFICIENTES DE RELACION PEARSON Y SPEARMAN
+
+**Coeficiente de Correlación de Pearson (r):**
+Este coeficiente mide la relación lineal entre dos variables continuas. Puede tener valores entre -1 y 1, donde:
+* 1 indica una correlación positiva perfecta (ambas variables aumentan juntas).
+* -1 indica una correlación negativa perfecta (una variable aumenta mientras que la otra disminuye).
+* 0 indica que no hay correlación lineal.
+
+![](https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Correlation_coefficient.png/640px-Correlation_coefficient.png)
+
+## FORMULA MATEMATICA:
+
+![formulaPerson](https://github.com/Carlosmicael/ConsultaFuncional/assets/116389799/4334137c-73e2-460a-b8bc-fcfa76334294)
+
+**Ejemplo de como Aplicar La Formula:**
+
+1.Verificar nuestros datos Tenemos:
+
+![image](https://github.com/Carlosmicael/ConsultaFuncional/assets/116389799/f0110ab8-2bb4-4b71-8bcb-ff690dc88e26)
+
+2.Calcular N cuantos datos Tenemos en Este caso **N=3**
+
+![image](https://github.com/Carlosmicael/ConsultaFuncional/assets/116389799/067b6acd-3ef8-4961-ab6e-1f3ffa0131bb)
+
+3.Calcular las sumatorias de X,Y que son las sumas de los valores en los conjuntos:
+
+![image](https://github.com/Carlosmicael/ConsultaFuncional/assets/116389799/45ecedda-bad9-41b5-9085-f2de49d82cb2)
+
+4.Calculamos la Suma de los Productos de X,Y:
+
+![image](https://github.com/Carlosmicael/ConsultaFuncional/assets/116389799/558a3dd9-f98e-499c-a171-d6cf18ece74d)
+
+5.Calcular la suma de los cuadrados de los valores en X,Y:
+
+![image](https://github.com/Carlosmicael/ConsultaFuncional/assets/116389799/c18487bb-17cd-4cb2-8d6b-792d1b320bde)
+
+6.Sustituimos los valores Obtenidos en la **FORMULA:**
+
+![image](https://github.com/Carlosmicael/ConsultaFuncional/assets/116389799/8e26571e-20ad-4087-bf71-a59f79e3512c)
+
+7.Calculamos Los Valores=>
+
+![image](https://github.com/Carlosmicael/ConsultaFuncional/assets/116389799/96f410ec-3c13-44c9-83e4-b100efd8467f)
+
+**RESPUESTA:**
+
+![image](https://github.com/Carlosmicael/ConsultaFuncional/assets/116389799/c29a0c76-bd17-4995-965b-e3516bbd8da4)
+
+## FORMULA EN CODIGO SCALA:
+
 ```scala
-def funcionIntegracion(Integra:(Double)=>Double,a:Double,b:Double):Double={
-    val proceso1:Double=Integra(a)
-    val proceso2:Double=Integra(b)
-    val X:Double=(a+b)/2
-    val proceso3:Double=Integra(X)
-    val proceso3Final:Double=proceso3*4
-    val suma:Double=(proceso1+proceso2+proceso3Final)/6*(b-a)
-    suma
+val listaX:List[Double]=List(22,12,33)
+val listaY:List[Double]=List(44,22,34)
+def person(listx: List[Double], listy: List[Double]): Double = {
+  val longitud_X: Int = listx.length
+  val longitud_Y: Int = listy.length
+  val mediaX: Double = listx.sum
+  val mediaY: Double = listy.sum
+  val aMultiplicacion: Double = listx.zip(listy).map { case (mul_X, mult_Y) => mul_X * mult_Y }.sum
+  val cuadradoX: Double = listx.map(x => x * x).sum
+  val cuadradoY: Double = listy.map(y => y * y).sum
+  val formulaSustitucion_N:Double=(longitud_X*aMultiplicacion)-(mediaX*mediaY)
+  val formulaSustitucion_D_I:Double=(longitud_X*cuadradoX)-(Math.pow(mediaX,2))
+  val formulaSusticuion_D_D:Double=(longitud_X*cuadradoY)-(Math.pow(mediaY,2))
+  val formulaSustitucion_D_Raiz:Double=math.sqrt(formulaSustitucion_D_I*formulaSusticuion_D_D)
+  val total:Double=formulaSustitucion_N/formulaSustitucion_D_Raiz
+  total
 }
-
 ```
-La funcion Integracion tiene varios procesos el proceso1 implementa la funcion Integra con el valor a el proceso 2 de igual forma realiza lo mismo pero con el valor b y para el valor x realizamos una operacion donde sumamos a y b y lo dividimos para 2 dandonos como resultado el proceso 3 que tambien lo mandamos a implementar una vez obetenido el resultado del proceso 3 lo multiplicamos por 4 segun la regla y sumamos los 3 procesos finalmente los dividimos para 6 y los multiplicamos para b-a dandonos el calculo de aproximacion de la Integral.
-## ERROR DE APROXIMACION
+
+## EXPLICACION DEL CODIGO:
+
+1:Las Primeras lineas de codigo los val lo que hacen es obtener la longitud de las listas X,Y=>
+
 ```scala
-def errorAproximacion(valorObtenido:Double,valorEsperado:Double):Double={
-  val error:Double=math.abs(valorObtenido-valorEsperado)
-  error
-}
+  val longitud_X: Int = listx.length
+  val longitud_Y: Int = listy.length
 ```
-La funcion recibe 2 parametros de tipo Double que seria el valor obtenido y el valor esperado lo que hace es obtener el valor absoluto con math.abs de la resta de los parametros de la funcion  y obtendremos como resultado el error de aproximacion.
-## CODIGO DE LA INTEGRAL
+
+2:Una vez obtenido la longitud calculamos la media de X,Y que son la sumatoria de todos los elementos que hay en la lista X y de igual forma en la lista Y=>
+
 ```scala
-def integral1(num:Double):Double=(-num * num) + (8 * num) - (12)
-
-def integral2(num:Double):Double=(3)*(Math.pow(num,2))
-
-def integral3(num:Double):Double=(num) + (2 * num * num) - (Math.pow(num, 3)) + (5 * Math.pow(num, 4))
-
-def integral4(num:Double):Double={
-  val p1: Double = (2 * num) + (1)
-  val p2: Double = (Math.pow(num, 2)) + (num)
-  val result: Double = p1 / p2
-  result
-}
-
-def integral5(num:Double):Double=(Math.pow(2.71828,num))
-
-def integral6(num:Double):Double=(1) / (math.sqrt(num - 1))
-
-def integral7(num:Double):Double={
-  val falla: Double = (1) + (Math.pow(num, 2))
-  val result2: Double = (1) / falla
-  result2
-}
-//////////////////////////FuncionIntegradoraGeneral/////////////////////////////////////
-def funcionIntegracion(Integra:(Double)=>Double,a:Double,b:Double):Double={
-    val proceso1:Double=Integra(a)
-    val proceso2:Double=Integra(b)
-    val X:Double=(a+b)/2
-    val proceso3:Double=Integra(X)
-    val proceso3Final:Double=proceso3*4
-    val suma:Double=(proceso1+proceso2+proceso3Final)/6*(b-a)
-    suma
-}
-val primero:Double=funcionIntegracion(integral1,3,5)
-val segun:Double=funcionIntegracion(integral2,0,2)
-val tercer:Double=funcionIntegracion(integral3,-1,1)
-val cuart:Double=funcionIntegracion(integral4,1,2)
-val quinto:Double=funcionIntegracion(integral5,0,1)
-val sexto:Double=funcionIntegracion(integral6,2,3)
-val septimo:Double=funcionIntegracion(integral7,0,1)
-////////////////////////////////////////////////////////////////////////////////////
-///////////////////////valor exacto obtenido///////////////////////////
-def errorAproximacion(valorObtenido:Double,valorEsperado:Double):Double={
-  val error:Double=math.abs(valorObtenido-valorEsperado)
-  error
-}
-val Error1:Double=errorAproximacion(primero,7.33)
-val Error2:Double=errorAproximacion(segun,8.0)
-val Error3:Double=errorAproximacion(tercer,3.333)
-val Error4:Double=errorAproximacion(cuart,1.09861)
-val Error5:Double=errorAproximacion(quinto,1.71828)
-val Error6:Double=errorAproximacion(sexto,0.828427)
-val Error7:Double=errorAproximacion(septimo,0.785398)
-
+    val mediaX: Double = listx.sum
+    val mediaY: Double = listy.sum
 ```
+
+3:Multiplicamos cada elemento de la lista X con la lista Y para poder sumar todos los resultados de cada multiplicacion para ello en scala nos ayudamos de una funcion llamada zip que combina ambas listas (X,Y) para poder obtener una tupla y poder mapear esa lista ,como map solo recibe un solo Argumento se utiliza el Case para trabajar con la lista que tiene X,Y y multiplicar ambas listas y al final con el sum sumamos los resultados obtenidos =>
+
+```scala
+    val aMultiplicacion: Double = listx.zip(listy).map { case (mul_X, mult_Y) => mul_X * mult_Y }.sum
+```
+
+4:Haora obtenemos el cuadrado de cada elemento de la lista y sumamos todos sus resultados elevados al cuadrado de igual forma con la lista Y=>
+
+```scala
+     val cuadradoX: Double = listx.map(x => x * x).sum
+     val cuadradoY: Double = listy.map(y => y * y).sum
+```
+
+5:Haora solo sustituimos en la formula para ello comenzamos con el numerador que es la multiplicacion de la longitud en este caso de x por la multiplicacion de ambas listas y la suma de ellas y la resta de media X y media Y que solo eran las sumas de los elementos de la lista=>
+
+```scala
+     val formulaSustitucion_N:Double=(longitud_X*aMultiplicacion)-(mediaX*mediaY)
+```
+
+6:En el ultimo Paso trabajamos en el denominador que es la multiplicacion de la longitud de x otra vez por el cuadrado de que era (elevar la lista al cuadrado y sumar todos los resultados) y menos y menos la media de X elevado al cuadrado y de igual forma con Y todo el proceso realizado por X y despues sacamos la Raiz cuadrado de la multiplicacion del Proceso de x y del proceso de Y=>
+
+```scala
+    val formulaSustitucion_D_I:Double=(longitud_X*cuadradoX)-(Math.pow(mediaX,2))
+    val formulaSusticuion_D_D:Double=(longitud_X*cuadradoY)-(Math.pow(mediaY,2))
+    val formulaSustitucion_D_Raiz:Double=math.sqrt(formulaSustitucion_D_I*formulaSusticuion_D_D)
+    val total:Double=formulaSustitucion_N/formulaSustitucion_D_Raiz
+    total
+```
+
+
+## LA SOLUCION FINAL SERIA=>
+
+![image](https://github.com/Carlosmicael/ConsultaFuncional/assets/116389799/bf7e3d38-0905-4e43-a0f5-2bf514d5ac26)
+
+IGUAL AL EJEMPLO APLICADO:
+
+![image](https://github.com/Carlosmicael/ConsultaFuncional/assets/116389799/49d9b48a-6616-4bf4-aad2-a228cc1d8b59)
+
+
+**Coeficiente de Correlación de Spearman (S):**
+es una medida estadística que evalúa la relación monotónica (no necesariamente lineal) entre dos variables. Que varía entre -1 y 1.
+*  Un valor de 1 indica una relación monotónica positiva 
+* -1 indica una relación monotónica negativa
+*  0 indica la ausencia de una relación monotónica.
+
+![](https://www.questionpro.com/blog/wp-content/uploads/2019/02/1-1.jpg)
+
+## FORMULA MATEMATICA:
+
+![image](https://github.com/Carlosmicael/ConsultaFuncional/assets/116389799/3c661d1c-8038-4086-8310-7289e04ec1cc)
+
+**Ejemplo de como Aplicar La Formula:**
+
+![image](https://github.com/Carlosmicael/ConsultaFuncional/assets/116389799/f7236623-49be-4535-bc6e-87cdac61ed05)
+
+1:Verificamos los datos que tenemos en X,Y en este caso Tenemos 3 datos tanto en (X,Y) por lo tanto nuestro N=3
+
+![image](https://github.com/Carlosmicael/ConsultaFuncional/assets/116389799/7573e53c-e36f-4922-a330-de4d9c37d918)
+
+2:Ordenamos los datos para Asignar los Rangos una vez ordenados restamos ambos datos ejemplo aquí los rangos son 1,2,3 en X,Y en si seria (1-1,2-2,3-3) me quedaría una Lista de (0,0,0)
+
+![image](https://github.com/Carlosmicael/ConsultaFuncional/assets/116389799/7e90977a-55b6-4369-998b-10c82da35b10)
+
+3:Sumamos todos los resultados de la diferencia de los Rangos en este caso (0+0+0)
+
+![image](https://github.com/Carlosmicael/ConsultaFuncional/assets/116389799/d2fce77a-029d-4db3-b946-7545af6d56d0)
+
+4:una vez Echo esto aplicamos la formula
+
+![image](https://github.com/Carlosmicael/ConsultaFuncional/assets/116389799/42f9c024-b27f-4a42-8fa8-142301cff53b)
+
+5:La respuesta seria 1 que quiere decir una relación monotónica positiva=>
+
+![image](https://github.com/Carlosmicael/ConsultaFuncional/assets/116389799/1214ebb9-c73c-46a1-9ada-53f8b812e6bc)
+
+## FORMULA EN CODIGO SCALA:
+
+```scala
+ val listaX:List[Double]=List(22,34,44)
+ val listaY:List[Double]=List(12,34,66)
+ def sperman(listx: List[Double], listy: List[Double]):Double= {
+  val rangoX: Int = listx.length
+  val rangoY: Int = listy.length
+  val rangolistax: Range = 1 to rangoX
+  val rangolistay: Range = 1 to rangoY
+  val listaFinal_X: List[Int] = rangolistax.toList
+  val listaFinal_Y: List[Int] = rangolistay.toList
+  val listaRestaTotal_X_Y: Int = listaFinal_X.zip(listaFinal_Y).map { case (restax, restay) => restax - restay }.sum
+  val formulaGeneralPara_X: Double = 1 - (6 * listaRestaTotal_X_Y / rangoX * (Math.pow(rangoX, 2) - 1))
+  formulaGeneralPara_X
+}
+```
+
+## EXPLICACION DEL CODIGO:
+
+1:Al igual que en la formula de person obtenemos la longitud para la misma aplicación pero en este caso lo necesitamos también para Asignar el rango correspondiente:
+
+```scala
+    val rangoX: Int = listx.length
+    val rangoY: Int = listy.length
+```
+
+2:Asignamos el rango a cada lista para ello creamos dos valores de tipo rango declarándolos hasta el valor de la longitud:
+
+```scala
+    val rangolistax: Range = 1 to rangoX
+    val rangolistay: Range = 1 to rangoY
+```
+
+3:Creamos 2 listas X,Y partiendo de los rangos creados en este caso utilizamos Tolist que es un declaración para convertir el rango en lista de enteros:
+
+```scala
+    val listaFinal_X: List[Int] = rangolistax.toList
+    val listaFinal_Y: List[Int] = rangolistay.toList
+```
+
+4:Al igual que en la funcion person nos ayudamos de la funcion ZIP para combinar ambas listas y poder restar los elementos de la lista X con los elementos de la lista Y con el map Y el Case para mandar un solo Argumento en el map luego de eso sumamos todas las restas con el .Sum =>
+
+```scala
+    val listaRestaTotal_X_Y: Int = listaFinal_X.zip(listaFinal_Y).map { case (restax, restay) => restax - restay }.sum
+```
+
+5:Aqui solo aplicamos la formula Directamente nos ayudamos de la longitud de en este caso la lista X que es RangoX y la lista total de la restas y la suma que hicimos en el paso anterior =>
+
+```scala
+    val formulaGeneralPara_X: Double = 1 - (6 * listaRestaTotal_X_Y / rangoX * (Math.pow(rangoX, 2) - 1))
+    formulaGeneralPara_X
+```
+
+## LA SOLUCION FINAL SERIA=>
+
+![image](https://github.com/Carlosmicael/ConsultaFuncional/assets/116389799/edfb503c-f3ae-4399-9114-114caf1cbffa)
+
+IGUAL AL EJEMPLO APLICADO:
+
+![image](https://github.com/Carlosmicael/ConsultaFuncional/assets/116389799/fa173b2f-29e5-4714-abb4-47ea1a323894)
 
